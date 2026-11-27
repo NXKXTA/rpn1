@@ -29,56 +29,56 @@ OPERATORS: dict[str, Operator] = {
 }
 
 
-def tokenize(expression: str) -> list[str]:
-    """Split an expression into numbers, operators and parentheses."""
-    tokens: list[str] = []
-    index = 0
-
-    while index < len(expression):
-        character = expression[index]
-
-        if character.isspace():
-            index += 1
-            continue
-
-        if "0" <= character <= "9" or character == ".":
-            start = index
-            dot_count = 0
-            digit_count = 0
-
-            while index < len(expression):
-                current = expression[index]
-                if "0" <= current <= "9":
-                    digit_count += 1
-                    index += 1
-                elif current == ".":
-                    dot_count += 1
-                    if dot_count > 1:
-                        raise CalculatorError(
-                            f"Некорректное число около позиции {index + 1}."
-                        )
-                    index += 1
-                else:
-                    break
-
-            if digit_count == 0:
-                raise CalculatorError(
-                    f"Некорректное число около позиции {start + 1}."
-                )
-
-            tokens.append(expression[start:index])
-            continue
-
-        if character in "+-*/%^()":
-            tokens.append(character)
-            index += 1
-            continue
-
-        raise CalculatorError(
-            f"Недопустимый символ '{character}' в позиции {index + 1}."
-        )
-
-    return tokens
+# def tokenize(expression: str) -> list[str]:
+#     """Split an expression into numbers, operators and parentheses."""
+#     tokens: list[str] = []
+#     index = 0
+#
+#     while index < len(expression):
+#         character = expression[index]
+#
+#         if character.isspace():
+#             index += 1
+#             continue
+#
+#         if "0" <= character <= "9" or character == ".":
+#             start = index
+#             dot_count = 0
+#             digit_count = 0
+#
+#             while index < len(expression):
+#                 current = expression[index]
+#                 if "0" <= current <= "9":
+#                     digit_count += 1
+#                     index += 1
+#                 elif current == ".":
+#                     dot_count += 1
+#                     if dot_count > 1:
+#                         raise CalculatorError(
+#                             f"Некорректное число около позиции {index + 1}."
+#                         )
+#                     index += 1
+#                 else:
+#                     break
+#
+#             if digit_count == 0:
+#                 raise CalculatorError(
+#                     f"Некорректное число около позиции {start + 1}."
+#                 )
+#
+#             tokens.append(expression[start:index])
+#             continue
+#
+#         if character in "+-*/%^()":
+#             tokens.append(character)
+#             index += 1
+#             continue
+#
+#         raise CalculatorError(
+#             f"Недопустимый символ '{character}' в позиции {index + 1}."
+#         )
+#
+#     return tokens
 
 
 def infix_to_rpn(expression: str) -> list[str]:
